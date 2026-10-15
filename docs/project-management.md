@@ -1,38 +1,38 @@
 # Gestión de la etapa 1
 
-## Tablero de GitHub Projects
+## Seguimiento
 
-Crear o vincular un Project al repositorio y registrar su enlace en el README.
-Usar estados **Pendiente**, **En curso**, **En revisión** y **Terminado**, con
-responsable y enlaces a issues/PRs. Esta guía prepara el trabajo; no crea un
-tablero ni publica issues automáticamente.
+- [GitHub Projects: Etapa 1 - Gestión de documentos PDF](https://github.com/users/TomiCaratti13/projects/2).
+- [Milestone e issues](https://github.com/felipemorarodrigo11-web/proyecto-software/milestone/1).
+- [Verificación técnica y demostración](etapa-1-verificacion.md).
 
-Tareas para cargar y verificar en el tablero:
+El proyecto pertenece a `TomiCaratti13`, usa este repositorio como predeterminado
+y contiene las issues #2–#9. Es privado: Tomás lo administra y Felipe
+(`felipemorarodrigo11-web`) tiene acceso de escritura. Para compartirlo con
+docentes, el administrador debe darles acceso según lo acordado por el equipo.
 
-- Recepción de un único PDF en memoria, con formato y tamaño validados.
-- Extracción de texto multipágina y checksum SHA-256.
-- CRUD en base no relacional, preservando identidad al actualizar.
-- Rechazo de duplicados y concurrencia entre workers.
-- Pruebas de archivos corruptos, cifrados, solicitudes truncadas y límites.
-- Pruebas de persistencia, concurrencia y rendimiento.
-- Ejecución de CI en Windows y Linux.
-- Documentación de arquitectura, configuración y decisiones.
+Los estados son **Pendiente**, **En curso**, **En revisión** y **Terminado**.
+Una issue cerrada debe incluir criterios y evidencia verificable. El estado
+Terminado se sincroniza al cerrar issues con el workflow del proyecto.
+Tomás queda como responsable del seguimiento y del cierre técnico de #8 y #9.
+El tablero no atribuye a Felipe tareas o revisiones que no confirmó.
 
-La implementación y las pruebas locales de estas mejoras están en el árbol de
-trabajo. La revisión, los commits/PRs, los resultados de CI y el tablero deben
-reflejar el estado real, sin marcar como terminado algo todavía no verificado.
+Las issues #2–#7 son registros retrospectivos de implementación y verificación.
+#8 registra la organización del tablero y #9 la aceptación técnica y preparación
+de la demostración solicitadas por el usuario. La revisión conjunta y la
+evaluación docente no se acreditan mediante un cierre automático.
 
 ## Flujo TDD para cambios posteriores
 
-1. Definir un criterio de aceptación en una issue.
+1. Definir un criterio de aceptación en una issue y asignar responsable.
 2. Escribir la prueba y comprobar que falla por el motivo esperado.
 3. Implementar lo mínimo para que pase.
 4. Refactorizar y ejecutar la suite completa.
 5. Vincular prueba, cambio y resultado de CI a la issue/PR.
 
-Regresiones iniciales de este cambio que fallaron antes de la corrección:
+Regresiones de la corrección b4fc7ec que fallaron antes de la implementación:
 separación del texto entre páginas, ausencia de temporales en POST y PUT,
 rechazo de múltiples archivos, escrituras concurrentes, vistas obsoletas entre
 repositorios y protección de duplicados en el método público `create`.
-
-No se debe reconstruir ni simular un historial TDD que no existió.
+La primera ejecución produjo 7 fallos y 3 aciertos; la suite final tiene 42 casos.
+Esta evidencia aplica a esa corrección y no acredita TDD de todo el historial.

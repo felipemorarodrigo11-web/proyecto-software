@@ -21,3 +21,4 @@ jobs:
           enable-cache: true
       - run: uv sync --locked --python 3.12
       - run: uv run --frozen python -m pytest -q
+      - run: uv run --frozen python -m tests.demo

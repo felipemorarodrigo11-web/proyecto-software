@@ -33,7 +33,7 @@ DB_LOCK_TIMEOUT=10
 4. Levantar la API:
 
 ```bash
-uv run uvicorn app.main:app --reload
+uv run --frozen python -m uvicorn app.main:app --reload
 ```
 
 5. Abrir la documentación interactiva en:
@@ -136,16 +136,40 @@ y disponibilidad de `/health` durante una extracción lenta.
 
 El workflow `.github/workflows/tests.yml` ejecuta la suite en Windows y Linux
 con Python 3.12 y dependencias fijadas en `uv.lock` al recibir pushes o PRs.
-Su ejecución remota requiere subir estos archivos a GitHub.
+Las ejecuciones se consultan en [GitHub Actions](https://github.com/felipemorarodrigo11-web/proyecto-software/actions).
 
 Para estas correcciones se agregaron primero regresiones: la primera ejecución
 produjo 7 fallos y 3 aciertos; después se corrigió la implementación y se amplió
 la cobertura. Esto documenta TDD para este cambio, no prueba que todo el
 historial anterior haya seguido esa metodología.
 
-La gestión mediante GitHub Projects es un requisito organizativo que debe
-mantener el equipo. Ver [guía y tareas de seguimiento](docs/project-management.md).
-No queda cumplido simplemente por tener tests o este README.
+La etapa se sigue en el [tablero de GitHub Projects](https://github.com/users/TomiCaratti13/projects/2)
+y el [milestone](https://github.com/felipemorarodrigo11-web/proyecto-software/milestone/1).
+El tablero es privado y tiene acceso para ambos integrantes. Ver la
+[guía de gestión](docs/project-management.md) y la [verificación y demostración](docs/etapa-1-verificacion.md).
+
+## Cómo usar la app
+
+Con el servidor iniciado, entrar a http://localhost:8000/docs. En cada operación,
+abrir el bloque, pulsar **Try it out**, completar los datos y pulsar **Execute**.
+
+1. **POST /documents/upload**: elegir un PDF en `file`. La respuesta 201 incluye
+   `id`, `text`, `checksum`, nombre, tamaño y fechas. Copiar el `id`.
+2. **GET /documents/**: consultar todos los documentos guardados.
+3. **GET /documents/{doc_id}**: pegar el `id` para ver el documento y su texto.
+4. **PUT /documents/{doc_id}**: pegar el `id` y elegir otro PDF para reemplazarlo.
+5. **DELETE /documents/{doc_id}**: pegar el `id` para eliminarlo; devuelve 204.
+
+La interfaz disponible es Swagger. Los PDF escaneados sin capa de texto devuelven
+texto vacío. El límite predeterminado por archivo es 5 MiB (5.242.880 bytes).
+Los datos quedan en `db.json` o en la ruta configurada por `DB_PATH`.
+
+Para repetir automáticamente el CRUD, los rechazos y la persistencia después de
+reiniciar un servidor HTTP real, con una base aislada:
+
+```bash
+uv run --frozen python -m tests.demo
+```
 
 Los puntos de 12 Factor señalados por la consigna se abordan con código
 versionado en Git, dependencias declaradas en `pyproject.toml`/`uv.lock` y

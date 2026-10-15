@@ -12,3 +12,4 @@ wheels/
 *.json
 .env
 *.json.lock
+.demo-etapa1/
