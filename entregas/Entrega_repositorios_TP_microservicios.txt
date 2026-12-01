@@ -13,8 +13,9 @@ REPOSITORIOS PÚBLICOS
 
 1. Plataforma e integración — punto de entrada del proyecto
 https://github.com/TomiCaratti13/dds-pdf-platform
-Incluye Docker Compose, gateway Caddy, contratos de comunicación,
-documentación de arquitectura, scripts de carga k6/Vegeta y prueba integrada.
+Incluye Docker Compose, gateway Traefik, Service Discovery con Consul,
+contratos de comunicación, documentación de arquitectura y seguridad,
+scripts de carga k6/Vegeta y prueba integrada.
 
 2. Microservicio de extracción
 https://github.com/TomiCaratti13/dds-pdf-extract
