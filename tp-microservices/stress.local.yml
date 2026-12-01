@@ -1,0 +1,3 @@
+services:
+  extract:
+    build: ../dds-pdf-extract

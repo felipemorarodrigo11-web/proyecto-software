@@ -1,0 +1,9 @@
+services:
+  extract:
+    build: ../dds-pdf-extract
+  ingest:
+    build: ../dds-pdf-ingest
+  documents:
+    build: ../dds-pdf-documents
+  web:
+    build: ../dds-pdf-web

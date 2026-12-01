@@ -1,0 +1,62 @@
+UNIVERSIDAD TECNOLÓGICA NACIONAL
+Facultad Regional San Rafael — Ingeniería en Sistemas de Información
+Desarrollo de Software — 2026
+
+TRABAJO PRÁCTICO: TEST DE CARGA Y STRESS SOBRE MICROSERVICIO
+Entrega de repositorios — PDF Lab
+
+INTEGRANTES
+- Caratti, Tomás — GitHub: TomiCaratti13
+- Mora, Felipe — GitHub: felipemorarodrigo11-web
+
+REPOSITORIOS PÚBLICOS
+
+1. Plataforma e integración — punto de entrada del proyecto
+https://github.com/TomiCaratti13/dds-pdf-platform
+Incluye Docker Compose, gateway Caddy, contratos de comunicación,
+documentación de arquitectura, scripts de carga k6/Vegeta y prueba integrada.
+
+2. Microservicio de extracción
+https://github.com/TomiCaratti13/dds-pdf-extract
+Go y MuPDF. Expone POST /extract para extraer texto y generar Markdown
+básico por página. Incluye conteo de páginas y control de concurrencia.
+
+3. Microservicio de recepción y orquestación
+https://github.com/TomiCaratti13/dds-pdf-ingest
+Python y FastAPI. Recibe el PDF en memoria, valida la carga y coordina
+la extracción y la persistencia mediante llamadas HTTP.
+
+4. Microservicio de documentos
+https://github.com/TomiCaratti13/dds-pdf-documents
+Python, FastAPI y TinyDB. Administra el CRUD de texto y metadatos,
+con prevención de duplicados mediante checksum SHA-256.
+
+5. Frontend
+https://github.com/TomiCaratti13/dds-pdf-web
+React y Vite. Interfaz para administrar documentos y visualizar
+el resultado de la extracción a Markdown.
+
+GESTIÓN DEL PROYECTO
+Tablero común de GitHub Projects:
+https://github.com/users/TomiCaratti13/projects/3
+
+Reparto de tareas, fases y dependencias:
+https://github.com/TomiCaratti13/dds-pdf-platform/blob/main/docs/team-plan.md
+
+EJECUCIÓN
+Clonar dds-pdf-platform y seguir su README para preparar los cuatro
+repositorios restantes con scripts/setup.ps1 (Windows) o scripts/setup.sh
+(Linux). Desde la carpeta de platform, ejecutar:
+
+docker compose up --build
+
+Interfaz de la aplicación: http://localhost:8080
+
+El archivo docker-compose.stress.yml define un entorno independiente de
+proxy y cinco réplicas de extracción, con límites de CPU y memoria.
+Las instrucciones de las pruebas de carga se encuentran en el README
+del repositorio dds-pdf-platform.
+
+ALCANCE DE ESTE ARCHIVO
+Se presentan los enlaces de los repositorios que componen la aplicación.
+Este documento no constituye un informe de resultados de carga o estrés.

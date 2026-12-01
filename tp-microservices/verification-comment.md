@@ -1,0 +1,3 @@
+Verificación adicional de infraestructura: el Compose de estrés inició exactamente cinco réplicas extract (cada una NanoCpus=1000000000 y Memory=536870912). Diez solicitudes secuenciales con PDF sintético devolvieron HTTP 200 y dos páginas a través del proxy. Es una prueba de funcionamiento; no es baseline k6/Vegeta ni resultado con el set oficial. El entorno de estrés se apagó al terminar; la aplicación completa permanece en localhost:8080.
+
+El Project está vinculado en la pestaña Projects de los cinco repositorios y Felipe tiene permiso Write en el tablero. Las invitaciones de escritura de los repos todavía necesitan aceptación.

@@ -1,0 +1,74 @@
+=====================================================================
+INSTRUCCIONES PARA FELIPE MORA — PDF Lab (UTN FRSR · DDS 2026)
+=====================================================================
+
+Este paquete contiene UNICAMENTE tus tareas del tablero (Fase 2):
+- dds-pdf-documents (Issues #1 y #2): búsqueda ?q=, paginación, regresiones de concurrencia/lock 503 y pip-audit en CI.
+- dds-pdf-web (Issues #1 y #2): buscador en biblioteca, comparador Texto vs. Markdown, copiar/descargar .md, mensajes de error y npm audit en CI.
+- dds-pdf-platform (Issue #6): documentación de arquitectura (Traefik, Consul, SAGA, ADRs, matriz de trazabilidad) y guía de auditoría de seguridad.
+
+---------------------------------------------------------------------
+PASO 1 — ACEPTAR LAS INVITACIONES EN GITHUB (con tu cuenta felipemorarodrigo11-web)
+---------------------------------------------------------------------
+Abrí estos enlaces en tu navegador y tocá "Accept invitation":
+- https://github.com/TomiCaratti13/dds-pdf-extract/invitations
+- https://github.com/TomiCaratti13/dds-pdf-ingest/invitations
+- https://github.com/TomiCaratti13/dds-pdf-documents/invitations
+- https://github.com/TomiCaratti13/dds-pdf-web/invitations
+(dds-pdf-platform ya figura aceptada).
+
+---------------------------------------------------------------------
+PASO 2 — CLONAR EL PROYECTO Y PREPARAR LOS REPOS
+---------------------------------------------------------------------
+Abrí PowerShell en la carpeta donde quieras guardar el proyecto y ejecutá:
+
+  git clone https://github.com/TomiCaratti13/dds-pdf-platform.git
+  cd dds-pdf-platform
+  powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
+
+---------------------------------------------------------------------
+PASO 3 — COPIAR TUS ARCHIVOS DEL ZIP
+---------------------------------------------------------------------
+Descomprimí "cambios-felipe.zip" en una carpeta (por ejemplo C:\Temp\cambios-felipe).
+Después, parado dentro de la carpeta "dds-pdf-platform", ejecutá:
+
+  Copy-Item -Path "C:\Temp\cambios-felipe\archivos\*" -Destination "." -Recurse -Force
+
+(Ajustá la ruta "C:\Temp\cambios-felipe" a donde hayas descomprimido el ZIP).
+
+---------------------------------------------------------------------
+PASO 4 — PROBAR Y SUBIR CON TU CUENTA DE GITHUB
+---------------------------------------------------------------------
+Verificá que git tenga tu nombre y mail configurados:
+  git config user.name "Felipe Mora"
+  git config user.email "<tu-email-de-github>"
+
+1) Subir dds-pdf-documents (Issues #1 y #2):
+  cd repos/dds-pdf-documents
+  uv sync --locked
+  uv run --frozen python -m pytest -q
+  git add .
+  git commit -m "feat: agregar busqueda, paginacion, regresiones de concurrencia y pip-audit (#1, #2)"
+  git push origin main
+  cd ../..
+
+2) Subir dds-pdf-web (Issues #1 y #2):
+  cd repos/dds-pdf-web
+  npm ci
+  npm run build
+  git add .
+  git commit -m "feat: agregar buscador, comparador Markdown, descarga .md y npm audit (#1, #2)"
+  git push origin main
+  cd ../..
+
+3) Subir documentación en dds-pdf-platform (Issue #6):
+  git pull origin main
+  git add docs/architecture.md docs/security-audit.md
+  git commit -m "docs: documentar arquitectura Traefik/Consul, patrones, ADRs y seguridad (#6)"
+  git push origin main
+
+---------------------------------------------------------------------
+LISTO!
+---------------------------------------------------------------------
+Cuando termines, avisale a Tomás así te asigna formalmente tus issues en el tablero:
+https://github.com/users/TomiCaratti13/projects/3

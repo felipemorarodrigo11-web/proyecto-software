@@ -1,0 +1,9 @@
+{
+  "folders": [
+    {"path": "dds-pdf-platform"},
+    {"path": "dds-pdf-extract"},
+    {"path": "dds-pdf-ingest"},
+    {"path": "dds-pdf-documents"},
+    {"path": "dds-pdf-web"}
+  ]
+}
